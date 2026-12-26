@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1, "id": "quillwright", "version": "0.5.0", "name": "Quillwright",
+  "description": "A better book and quill: text that flows between pages, page inserting, and a library shared with the desktop editor. Client side only.",
+  "authors": ["Quillwright"], "environment": "client",
+  "entrypoints": { "client": ["quillwright.mod.Quillwright"] },
+  "mixins": ["quillwright.mixins.json"],
+  "depends": { "fabricloader": ">=0.16.0", "minecraft": "1.21.11", "java": ">=21" }
+}

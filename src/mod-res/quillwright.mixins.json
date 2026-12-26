@@ -1,0 +1,1 @@
+{ "required": true, "package": "quillwright.mod.mixin", "compatibilityLevel": "JAVA_21", "client": ["UseBookMixin", "ReadBookMixin", "TickMixin"], "injectors": { "defaultRequire": 1 } }

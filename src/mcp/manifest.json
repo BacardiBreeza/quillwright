@@ -1,0 +1,8 @@
+{
+  "manifest_version": "0.3", "name": "quillwright", "display_name": "Quillwright", "version": "0.5.0",
+  "description": "Lets Claude read your Minecraft books, see the pages as the game draws them, and suggest changes for you to accept.",
+  "author": { "name": "Quillwright" },
+  "server": { "type": "node", "entry_point": "server/index.js", "mcp_config": { "command": "node", "args": ["${__dirname}/server/index.js"], "env": { "QUILLWRIGHT_FOLDER": "${user_config.folder}" } } },
+  "user_config": { "folder": { "type": "directory", "title": "Quillwright folder", "description": "The folder that contains app and library", "required": true, "default": "${HOME}/Documents/Quillwright" } },
+  "compatibility": { "platforms": ["win32"] }
+}

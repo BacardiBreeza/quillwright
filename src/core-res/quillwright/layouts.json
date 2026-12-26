@@ -1,0 +1,895 @@
+{
+ "layouts": [
+  {
+   "id": "plain-page",
+   "name": "Plain Page",
+   "group": "Simple",
+   "about": "No ornament at all. Bold headings and ordinary lettering that anyone can read.",
+   "body": "plain",
+   "heading": "bold",
+   "cover": "bold",
+   "rule_where": "none",
+   "paragraphs": "gap",
+   "frame_top": "",
+   "frame_middle": "",
+   "frame_bottom": ""
+  },
+  {
+   "id": "clean-line",
+   "name": "Clean Line",
+   "group": "Simple",
+   "about": "A single thin line under each heading, with dotted leaders in the contents.",
+   "body": "plain",
+   "heading": "sans-bold",
+   "cover": "sans-bold",
+   "entry": "plain",
+   "line": "─",
+   "leader": ".",
+   "frame_top": "",
+   "frame_middle": "{─}",
+   "frame_bottom": ""
+  },
+  {
+   "id": "modern",
+   "name": "Modern",
+   "group": "Simple",
+   "about": "Left-hand headings in clean sans lettering, numbered.",
+   "body": "sans",
+   "heading": "sans-bold",
+   "cover": "sans-bold",
+   "number": "sans",
+   "numbering": "1",
+   "heading_side": "left",
+   "line": "━",
+   "directory": "Index",
+   "frame_top": "┏{━}┓",
+   "frame_middle": "┣{━}┫",
+   "frame_bottom": "┗{━}┛"
+  },
+  {
+   "id": "paperback",
+   "name": "Paperback",
+   "group": "Simple",
+   "about": "Set like a novel: numbered chapters, indented paragraphs and a flourish at the end of each one.",
+   "body": "plain",
+   "heading": "small-caps",
+   "cover": "bold",
+   "numbering": "chapter 1",
+   "rule_where": "none",
+   "paragraphs": "indent",
+   "whole": true,
+   "end_mark": "❦",
+   "byline": "by",
+   "frame_top": "",
+   "frame_middle": "{─}",
+   "frame_bottom": ""
+  },
+  {
+   "id": "typewriter",
+   "name": "Typewriter",
+   "group": "Simple",
+   "about": "Typed on an old machine, with a row of dashes under each heading.",
+   "body": "mono",
+   "heading": "mono",
+   "cover": "mono",
+   "number": "mono",
+   "line": "-",
+   "heading_side": "left",
+   "leader": ".",
+   "directory": "CONTENTS",
+   "byline": "TYPED BY",
+   "frame_top": "{•  }",
+   "frame_middle": "• • •",
+   "frame_bottom": "{•  }"
+  },
+  {
+   "id": "scholar",
+   "name": "Scholar's Thesis",
+   "group": "Learned",
+   "about": "Roman numerals, serif italic quotes and page ranges, for serious study.",
+   "body": "plain",
+   "heading": "bold",
+   "cover": "bold",
+   "entry": "italic",
+   "numbering": "I",
+   "line": "═",
+   "ranges": true,
+   "leader": "·",
+   "quote": "italic",
+   "directory": "Table of Contents",
+   "byline": "A study by",
+   "frame_top": "{═}",
+   "frame_middle": "{═} ❖ {═}",
+   "frame_bottom": "{═}"
+  },
+  {
+   "id": "field-notes",
+   "name": "Field Notes",
+   "group": "Learned",
+   "about": "A naturalist's notebook: sans headings, dotted dividers, page ranges.",
+   "body": "plain",
+   "heading": "sans-bold-italic",
+   "cover": "sans-bold",
+   "entry": "sans",
+   "number": "sans",
+   "line": "·  ",
+   "centre": "",
+   "ranges": true,
+   "heading_side": "left",
+   "directory": "Observations",
+   "byline": "Recorded by",
+   "frame_top": "{•  }",
+   "frame_middle": "• • •",
+   "frame_bottom": "{•  }"
+  },
+  {
+   "id": "casebook",
+   "name": "Physician's Casebook",
+   "group": "Learned",
+   "about": "Orderly and clinical, with a cross on the cover and a line on every page.",
+   "body": "sans",
+   "heading": "sans-bold",
+   "cover": "sans-bold",
+   "number": "sans",
+   "line": "─",
+   "centre": "✚",
+   "rule_every_page": true,
+   "ranges": true,
+   "heading_side": "left",
+   "directory": "Cases",
+   "byline": "Kept by",
+   "end_mark": "✚",
+   "frame_top": "{─} ✚ {─}",
+   "frame_middle": "{─}",
+   "frame_bottom": "{─} ✚ {─}"
+  },
+  {
+   "id": "star-atlas",
+   "name": "Star Atlas",
+   "group": "Learned",
+   "about": "Moons and stars, dark blue headings and double-struck numbers.",
+   "body": "plain",
+   "heading": "double",
+   "cover": "double",
+   "entry": "plain",
+   "number": "double",
+   "heading_colour": "1",
+   "rule_colour": "1",
+   "line": "·  ",
+   "centre": "✦",
+   "leader": "·",
+   "directory": "Charts",
+   "byline": "Charted by",
+   "end_mark": "✧ ☽ ✧",
+   "frame_top": "☽ {·  } ☾",
+   "frame_middle": "✧ ☽ ✧",
+   "frame_bottom": "☽ {·  } ☾"
+  },
+  {
+   "id": "herbal",
+   "name": "Pressed Flowers",
+   "group": "Learned",
+   "about": "A herbal: dark green headings with leaves and blossoms.",
+   "body": "italic",
+   "heading": "bold-italic",
+   "cover": "bold-italic",
+   "entry": "italic",
+   "heading_colour": "2",
+   "rule_colour": "2",
+   "line": "─",
+   "centre": "❀",
+   "directory": "Plants",
+   "byline": "Gathered by",
+   "end_mark": "❧",
+   "frame_top": "{✿  }",
+   "frame_middle": "❀",
+   "frame_bottom": "{✿  }"
+  },
+  {
+   "id": "gothic-tome",
+   "name": "Gothic Tome",
+   "group": "Old and grand",
+   "about": "Blackletter headings, heavy rules and an ornate first letter.",
+   "body": "plain",
+   "heading": "fraktur-bold",
+   "cover": "fraktur-bold",
+   "entry": "fraktur",
+   "initial": "fraktur-bold",
+   "line": "━",
+   "centre": "✠",
+   "numbering": "I",
+   "directory": "Index",
+   "byline": "Set down by",
+   "frame_top": "✠ {═} ✠",
+   "frame_middle": "✠",
+   "frame_bottom": "✠ {═} ✠"
+  },
+  {
+   "id": "illuminated",
+   "name": "Illuminated",
+   "group": "Old and grand",
+   "about": "A scriptorium page: red headings and a large lettered capital to open each chapter.",
+   "body": "italic",
+   "heading": "fraktur-bold",
+   "cover": "fraktur-bold",
+   "entry": "italic",
+   "heading_colour": "4",
+   "cover_colour": "4",
+   "rule_colour": "6",
+   "initial": "fraktur-bold",
+   "line": "═",
+   "centre": "❖",
+   "end_mark": "⁂",
+   "byline": "Written and illuminated by",
+   "directory": "Index",
+   "frame_top": "❧ {─} ☙",
+   "frame_middle": "❦",
+   "frame_bottom": "❧ {─} ☙"
+  },
+  {
+   "id": "royal-decree",
+   "name": "Royal Decree",
+   "group": "Old and grand",
+   "about": "For proclamations and law: crown, double rules, small capitals.",
+   "body": "plain",
+   "heading": "small-caps",
+   "cover": "bold",
+   "entry": "small-caps",
+   "numbering": "I",
+   "line": "═",
+   "centre": "♛",
+   "directory": "Articles",
+   "byline": "By order of",
+   "cover_colour": "5",
+   "rule_colour": "6",
+   "end_mark": "♛",
+   "frame_top": "♛",
+   "frame_middle": "{═} ♦ {═}",
+   "frame_bottom": "{═}"
+  },
+  {
+   "id": "hymnal",
+   "name": "Hymnal",
+   "group": "Old and grand",
+   "about": "Centred script titles with notes between them, for songs and prayers.",
+   "body": "plain",
+   "heading": "script-bold",
+   "cover": "script-bold",
+   "entry": "script-bold",
+   "line": "─",
+   "centre": "♪",
+   "numbering": "1",
+   "directory": "Hymns",
+   "byline": "Collected by",
+   "end_mark": "♫",
+   "frame_top": "{─} ♪ {─}",
+   "frame_middle": "♫ ♪ ♫",
+   "frame_bottom": "{─} ♪ {─}"
+  },
+  {
+   "id": "memorial",
+   "name": "Memorial",
+   "group": "Old and grand",
+   "about": "Quiet and spacious, with daggers and slanted lettering. For remembrance.",
+   "body": "italic",
+   "heading": "bold-italic",
+   "cover": "bold-italic",
+   "rule_where": "below",
+   "centre": "†",
+   "whole": true,
+   "directory": "In Remembrance",
+   "byline": "Written in memory by",
+   "end_mark": "†",
+   "frame_top": "{─}",
+   "frame_middle": "{─} ◆ {─}",
+   "frame_bottom": "{─}"
+  },
+  {
+   "id": "ships-log",
+   "name": "Ship's Log",
+   "group": "Adventure",
+   "about": "Waves and anchors, with the heading at the left like an entry in a log.",
+   "body": "plain",
+   "heading": "bold",
+   "cover": "bold",
+   "heading_colour": "1",
+   "rule_colour": "3",
+   "line": "~",
+   "centre": "⚓",
+   "heading_side": "left",
+   "directory": "Entries",
+   "byline": "Kept by",
+   "leader": "~",
+   "frame_top": "{~}",
+   "frame_middle": "{~}  ⚓  {~}",
+   "frame_bottom": "{~}"
+  },
+  {
+   "id": "war-journal",
+   "name": "War Journal",
+   "group": "Adventure",
+   "about": "Crossed swords and heavy lines on every page.",
+   "body": "plain",
+   "heading": "sans-bold",
+   "cover": "sans-bold",
+   "line": "━",
+   "centre": "⚔",
+   "rule_every_page": true,
+   "carry": true,
+   "numbering": "1",
+   "directory": "Campaigns",
+   "byline": "From the hand of",
+   "frame_top": "{━} ⚔ {━}",
+   "frame_middle": "{━}",
+   "frame_bottom": "{━} ⚔ {━}"
+  },
+  {
+   "id": "explorer",
+   "name": "Explorer's Journal",
+   "group": "Adventure",
+   "about": "Compass stars, dashed trails and indented paragraphs.",
+   "body": "italic",
+   "heading": "bold",
+   "cover": "bold",
+   "entry": "plain",
+   "line": "┄",
+   "centre": "✦",
+   "paragraphs": "indent",
+   "directory": "Journeys",
+   "byline": "The travels of",
+   "end_mark": "✦",
+   "frame_top": "╭{─}╮",
+   "frame_middle": "├{┄}┤",
+   "frame_bottom": "╰{─}╯"
+  },
+  {
+   "id": "grimoire",
+   "name": "Grimoire",
+   "group": "Adventure",
+   "about": "Dark red script and moons. A line sits above and below each heading.",
+   "body": "plain",
+   "heading": "fraktur",
+   "cover": "fraktur-bold",
+   "entry": "plain",
+   "initial": "fraktur-bold",
+   "heading_colour": "4",
+   "rule_colour": "5",
+   "line": "─",
+   "centre": "☽",
+   "rule_where": "both",
+   "number": "superscript",
+   "directory": "Workings",
+   "byline": "Bound by",
+   "end_mark": "☾",
+   "frame_top": "☽ {·  } ☾",
+   "frame_middle": "✧ ☽ ✧",
+   "frame_bottom": "☽ {·  } ☾"
+  },
+  {
+   "id": "pirate",
+   "name": "Black Flag",
+   "group": "Adventure",
+   "about": "Skull and crossbones, bold and rough.",
+   "body": "plain",
+   "heading": "bold",
+   "cover": "fraktur-bold",
+   "line": "┅",
+   "centre": "☠",
+   "directory": "Plunder",
+   "byline": "Sworn by",
+   "heading_colour": "4",
+   "frame_top": "{─} ☠ {─}",
+   "frame_middle": "☠",
+   "frame_bottom": "{─} ☠ {─}"
+  },
+  {
+   "id": "fairy-tale",
+   "name": "Fairy Tale",
+   "group": "Stories and letters",
+   "about": "Stars and script, with a fancy letter to begin each chapter.",
+   "body": "plain",
+   "heading": "script-bold",
+   "cover": "script-bold",
+   "initial": "script-bold",
+   "heading_colour": "5",
+   "line": "✦ ",
+   "numbering": "chapter I",
+   "directory": "Tales",
+   "byline": "Told by",
+   "end_mark": "✧ ✦ ✧",
+   "whole": true,
+   "frame_top": "{✦ }",
+   "frame_middle": "✦",
+   "frame_bottom": "{✦ }"
+  },
+  {
+   "id": "love-letters",
+   "name": "Love Letters",
+   "group": "Stories and letters",
+   "about": "Red hearts and slanted lettering.",
+   "body": "italic",
+   "heading": "script-bold",
+   "cover": "script-bold",
+   "heading_colour": "4",
+   "rule_colour": "4",
+   "line": "─",
+   "centre": "♥",
+   "paragraphs": "indent",
+   "directory": "Letters",
+   "byline": "With love,",
+   "end_mark": "♥",
+   "frame_top": "{─} ♥ {─}",
+   "frame_middle": "♥",
+   "frame_bottom": "{─} ♥ {─}"
+  },
+  {
+   "id": "diary",
+   "name": "Diary",
+   "group": "Stories and letters",
+   "about": "Personal and plain. Headings lean to the right, like dates on a page.",
+   "body": "italic",
+   "heading": "bold-italic",
+   "cover": "italic",
+   "heading_side": "right",
+   "rule_where": "none",
+   "paragraphs": "gap",
+   "directory": "Days",
+   "byline": "The diary of",
+   "frame_top": "╭{─}╮",
+   "frame_middle": "├{┄}┤",
+   "frame_bottom": "╰{─}╯"
+  },
+  {
+   "id": "play-script",
+   "name": "Play Script",
+   "group": "Stories and letters",
+   "about": "For the stage: capitals at the centre, scenes numbered in Roman.",
+   "body": "plain",
+   "heading": "small-caps",
+   "cover": "small-caps",
+   "numbering": "I",
+   "rule_where": "above",
+   "line": "─",
+   "paragraphs": "gap",
+   "directory": "Scenes",
+   "byline": "A play by",
+   "end_mark": "❖",
+   "frame_top": "{─}",
+   "frame_middle": "{─} ◆ {─}",
+   "frame_bottom": "{─}"
+  },
+  {
+   "id": "penny-dreadful",
+   "name": "Penny Dreadful",
+   "group": "Stories and letters",
+   "about": "Lurid serial fiction with heavy type and a rule above each chapter.",
+   "body": "plain",
+   "heading": "fraktur-bold",
+   "cover": "fraktur-bold",
+   "numbering": "chapter 1",
+   "rule_where": "both",
+   "line": "═",
+   "paragraphs": "indent",
+   "carry": true,
+   "directory": "In This Volume",
+   "byline": "from the pen of",
+   "end_mark": "☙ ❧",
+   "frame_top": "╔{═}╗",
+   "frame_middle": "╟{─}╢",
+   "frame_bottom": "╚{═}╝"
+  },
+  {
+   "id": "newspaper",
+   "name": "Broadsheet",
+   "group": "Work and trade",
+   "about": "Headlines, column rules and indented stories.",
+   "body": "plain",
+   "heading": "sans-bold",
+   "cover": "fraktur-bold",
+   "rule_where": "both",
+   "line": "━",
+   "paragraphs": "indent",
+   "ranges": true,
+   "directory": "In This Issue",
+   "byline": "Edited by",
+   "frame_top": "{═}",
+   "frame_middle": "{═} ❖ {═}",
+   "frame_bottom": "{═}"
+  },
+  {
+   "id": "recipe-book",
+   "name": "Recipe Book",
+   "group": "Work and trade",
+   "about": "Friendly headings, dotted leaders and room to add notes.",
+   "body": "plain",
+   "heading": "bold",
+   "cover": "script-bold",
+   "entry": "plain",
+   "line": "•  ",
+   "leader": ".",
+   "directory": "Recipes",
+   "byline": "From the kitchen of",
+   "heading_colour": "6",
+   "rule_colour": "6",
+   "frame_top": "❧ {─} ☙",
+   "frame_middle": "❦",
+   "frame_bottom": "❧ {─} ☙"
+  },
+  {
+   "id": "ledger",
+   "name": "Merchant's Ledger",
+   "group": "Work and trade",
+   "about": "Boxed cover, typewriter figures and strict dividers on every page.",
+   "body": "plain",
+   "heading": "mono",
+   "cover": "mono",
+   "number": "mono",
+   "line": "─",
+   "ends": "├┤",
+   "rule_every_page": true,
+   "leader": ".",
+   "heading_side": "left",
+   "directory": "Accounts",
+   "byline": "Kept by",
+   "frame_top": "┌{─}┐",
+   "frame_middle": "├{─}┤",
+   "frame_bottom": "└{─}┘"
+  },
+  {
+   "id": "dossier",
+   "name": "Dossier",
+   "group": "Work and trade",
+   "about": "Official and guarded: typed, numbered, with a red stamp edge.",
+   "body": "mono",
+   "heading": "sans-bold",
+   "cover": "sans-bold",
+   "number": "mono",
+   "numbering": "1",
+   "heading_colour": "4",
+   "rule_colour": "8",
+   "line": "▪ ",
+   "heading_side": "left",
+   "directory": "Files",
+   "byline": "Compiled by",
+   "frame_top": "{▪ }",
+   "frame_middle": "{─}",
+   "frame_bottom": "{▪ }"
+  },
+  {
+   "id": "guild-manual",
+   "name": "Guild Manual",
+   "group": "Work and trade",
+   "about": "Boxed rules and sans type for handbooks, guides and training.",
+   "body": "sans",
+   "heading": "sans-bold",
+   "cover": "sans-bold",
+   "number": "sans",
+   "numbering": "1",
+   "line": "═",
+   "ends": "╞╡",
+   "leader": "·",
+   "ranges": true,
+   "directory": "Contents",
+   "byline": "Prepared by",
+   "frame_top": "╔{═}╗",
+   "frame_middle": "╟{─}╢",
+   "frame_bottom": "╚{═}╝"
+  }
+ ],
+ "frames": [
+  {
+   "name": "None",
+   "top": "",
+   "middle": "",
+   "bottom": ""
+  },
+  {
+   "name": "Thin lines",
+   "top": "{─}",
+   "middle": "{─} ◆ {─}",
+   "bottom": "{─}"
+  },
+  {
+   "name": "Double lines",
+   "top": "{═}",
+   "middle": "{═} ❖ {═}",
+   "bottom": "{═}"
+  },
+  {
+   "name": "Boxed",
+   "top": "╔{═}╗",
+   "middle": "╟{─}╢",
+   "bottom": "╚{═}╝"
+  },
+  {
+   "name": "Light box",
+   "top": "┌{─}┐",
+   "middle": "├{─}┤",
+   "bottom": "└{─}┘"
+  },
+  {
+   "name": "Rounded box",
+   "top": "╭{─}╮",
+   "middle": "├{┄}┤",
+   "bottom": "╰{─}╯"
+  },
+  {
+   "name": "Heavy box",
+   "top": "┏{━}┓",
+   "middle": "┣{━}┫",
+   "bottom": "┗{━}┛"
+  },
+  {
+   "name": "Stars",
+   "top": "{✦ }",
+   "middle": "✦",
+   "bottom": "{✦ }"
+  },
+  {
+   "name": "Leaves",
+   "top": "❧ {─} ☙",
+   "middle": "❦",
+   "bottom": "❧ {─} ☙"
+  },
+  {
+   "name": "Waves",
+   "top": "{~}",
+   "middle": "{~}  ⚓  {~}",
+   "bottom": "{~}"
+  },
+  {
+   "name": "Crown",
+   "top": "♛",
+   "middle": "{═} ♦ {═}",
+   "bottom": "{═}"
+  },
+  {
+   "name": "Moon and stars",
+   "top": "☽ {·  } ☾",
+   "middle": "✧ ☽ ✧",
+   "bottom": "☽ {·  } ☾"
+  },
+  {
+   "name": "Flowers",
+   "top": "{✿  }",
+   "middle": "❀",
+   "bottom": "{✿  }"
+  },
+  {
+   "name": "Swords",
+   "top": "{━} ⚔ {━}",
+   "middle": "{━}",
+   "bottom": "{━} ⚔ {━}"
+  },
+  {
+   "name": "Dots",
+   "top": "{•  }",
+   "middle": "• • •",
+   "bottom": "{•  }"
+  },
+  {
+   "name": "Stamp edge",
+   "top": "{▪ }",
+   "middle": "{─}",
+   "bottom": "{▪ }"
+  },
+  {
+   "name": "Musical",
+   "top": "{─} ♪ {─}",
+   "middle": "♫ ♪ ♫",
+   "bottom": "{─} ♪ {─}"
+  },
+  {
+   "name": "Skulls",
+   "top": "{─} ☠ {─}",
+   "middle": "☠",
+   "bottom": "{─} ☠ {─}"
+  },
+  {
+   "name": "Heading line only",
+   "top": "",
+   "middle": "{─}",
+   "bottom": ""
+  },
+  {
+   "name": "Crosses",
+   "top": "✠ {═} ✠",
+   "middle": "✠",
+   "bottom": "✠ {═} ✠"
+  }
+ ],
+ "lines": [
+  [
+   "None",
+   ""
+  ],
+  [
+   "Thin",
+   "─"
+  ],
+  [
+   "Double",
+   "═"
+  ],
+  [
+   "Heavy",
+   "━"
+  ],
+  [
+   "Dashed",
+   "┄"
+  ],
+  [
+   "Heavy dashes",
+   "┅"
+  ],
+  [
+   "Hyphens",
+   "-"
+  ],
+  [
+   "Dots",
+   "·  "
+  ],
+  [
+   "Bullets",
+   "•  "
+  ],
+  [
+   "Waves",
+   "~"
+  ],
+  [
+   "Stars",
+   "✦ "
+  ],
+  [
+   "Squares",
+   "▪ "
+  ],
+  [
+   "Diamonds",
+   "◇ "
+  ],
+  [
+   "Leaves",
+   "❧ "
+  ],
+  [
+   "Blossoms",
+   "✿ "
+  ],
+  [
+   "Crosses",
+   "✢ "
+  ],
+  [
+   "Blocks",
+   "▬ "
+  ],
+  [
+   "Chain",
+   "∞ "
+  ]
+ ],
+ "centres": [
+  "",
+  "◆",
+  "❖",
+  "✦",
+  "✧",
+  "★",
+  "☆",
+  "❀",
+  "✿",
+  "❦",
+  "☙",
+  "❧",
+  "⁂",
+  "†",
+  "✠",
+  "✚",
+  "☽",
+  "☀",
+  "♥",
+  "♦",
+  "♣",
+  "♠",
+  "♪",
+  "♛",
+  "⚔",
+  "⚓",
+  "⚜",
+  "☠",
+  "⚖",
+  "⚗",
+  "✒",
+  "✉",
+  "∞",
+  "❄",
+  "☯"
+ ],
+ "ends": [
+  [
+   "None",
+   ""
+  ],
+  [
+   "Square",
+   "├┤"
+  ],
+  [
+   "Double",
+   "╞╡"
+  ],
+  [
+   "Corners up",
+   "└┘"
+  ],
+  [
+   "Corners down",
+   "┌┐"
+  ],
+  [
+   "Stars",
+   "✦✦"
+  ],
+  [
+   "Diamonds",
+   "◆◆"
+  ],
+  [
+   "Arrows",
+   "←→"
+  ],
+  [
+   "Brackets",
+   "【】"
+  ],
+  [
+   "Leaves",
+   "❧☙"
+  ]
+ ],
+ "marks": [
+  "",
+  "❦",
+  "❧",
+  "☙",
+  "⁂",
+  "✦",
+  "✧ ✦ ✧",
+  "◆",
+  "❖",
+  "★",
+  "†",
+  "♥",
+  "☽",
+  "✒",
+  "{─}",
+  "~ ~ ~",
+  "• • •"
+ ],
+ "leaders": [
+  [
+   "Spaces",
+   ""
+  ],
+  [
+   "Full stops",
+   "."
+  ],
+  [
+   "Middle dots",
+   "·"
+  ],
+  [
+   "Dashes",
+   "-"
+  ],
+  [
+   "Waves",
+   "~"
+  ]
+ ]
+}

@@ -1,0 +1,46 @@
+namespace Quill;
+
+/// <summary>The book as an item in the game: its name, its description, and the commands that set them.</summary>
+sealed class ItemView : Grid
+{
+    readonly Shell sh; readonly Session s; readonly TextBox name = T.Box(), desc = T.Box("", "", true); readonly CheckBox top, even; readonly ComboBox gaps; readonly TextBlock count, how, warn; readonly StackPanel letters = new(), steps = new(); readonly ScrollViewer list; readonly Image tip = new() { SnapsToDevicePixels = true, HorizontalAlignment = HorizontalAlignment.Left }; string id, author, style = "small-caps"; JsonElement? r; bool dirty, loading, reveal; int n; readonly HashSet<int> done = new(); readonly DispatcherTimer save = new() { Interval = TimeSpan.FromMilliseconds(500) }; readonly Light.Pool pool = new(.72, .3, .85, .76); readonly Dictionary<string, Button> rows = new();
+    public ItemView(Shell x)
+    {
+        sh = x; s = x.S; Background = new ImageBrush(T.Img("desk.jpg")) { Stretch = Stretch.UniformToFill }; RenderOptions.SetBitmapScalingMode(tip, BitmapScalingMode.NearestNeighbor); count = T.Text("", 15, T.AshB); how = T.Text("", 15.5, T.AshB); warn = T.Text("", 15.5, T.WarnB); void ch() { if (!loading) Changed(); }
+        name.TextChanged += (_, _) => ch(); desc.TextChanged += (_, _) => ch(); desc.Height = 214; top = T.Check("Gap above the description", true, _ => ch()); even = T.Check("Even line lengths", true, _ => ch()); gaps = T.Pick(new[] { "Gaps are empty lines", "Gaps are dotted lines" }, 0, _ => ch()); gaps.HorizontalAlignment = HorizontalAlignment.Left; save.Tick += (_, _) => { save.Stop(); _ = Save(); };
+        list = new() { Content = letters, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, MaxHeight = 236, Margin = new(0, 6, 0, 18), Focusable = false };
+        var left = T.Panel_(T.Col(0, T.Head("Name", 25), name.With(b => b.Margin = new(0, 8, 0, 5)), count, list, T.Head("Description", 25), desc.With(b => b.Margin = new(0, 8, 0, 6)), T.Text("Leave an empty line for a gap. Start a line with ^ to centre it. Extra spaces are kept.", 15, T.AshB).With(t => t.Margin = new(0, 0, 0, 10)), T.Wrap(16, top, even), gaps), 22);
+        var right = T.Col(0, T.Head("In the game", 25), tip.With(t => t.Margin = new(0, 12, 0, 26)), T.Head("Copy into chat", 25), how.With(t => { t.Margin = new(0, 8, 0, 12); t.MaxWidth = 520; t.HorizontalAlignment = HorizontalAlignment.Left; }), steps, warn);
+        var g = T.Grid_("a", "11*,12*", left.With(l => l.Margin = new(24, 20, 14, 24)), right.With(q => q.Margin = new(22, 26, 28, 24)).At(0, 1)); g.MaxWidth = 1360; Children.Add(pool); Children.Add(new ScrollViewer { Content = g, VerticalScrollBarVisibility = ScrollBarVisibility.Auto, Focusable = false }); Ink.Arrived += () => { if (IsVisible) Paint(); }; SizeChanged += (_, _) => { if (IsVisible) Paint(); };
+    }
+    public void Wake() => pool.Burn();
+    JsonObject Form() => new() { ["name"] = name.Text, ["desc"] = desc.Text.Replace("\r\n", "\n"), ["style"] = style, ["top"] = top.IsChecked == true, ["even"] = even.IsChecked == true, ["gaps"] = gaps.SelectedIndex == 1 ? "rule" : "blank" };
+    public async Task Save() { if (!dirty || id == null) return; dirty = false; save.Stop(); var f = Form(); f["id"] = id; try { await Engine.Call("itemSave", f); sh.Saved(true); } catch (ApiError e) { sh.Toast(e.Message); } }
+    public void Renamed(string to) { if (id != null) id = to; }
+    void Changed() { dirty = true; done.Clear(); sh.Saved(false); _ = Work(); save.Stop(); save.Start(); }
+    async Task Work() { int k = ++n; try { var f = Form(); f["author"] = author; var x = await Engine.Call("item", f); if (k != n) return; r = x; Paint(); } catch (ApiError e) { sh.Toast(e.Message); } }
+    public async void Open()
+    {
+        if (s.St == null) return; if (id == s.St.Id) { author = s.St.Author; await Work(); return; } await Save(); var want = s.St.Id; try { var x = await Engine.Call("itemOf", new() { ["id"] = want }); if (s.St?.Id != want) return; loading = true; id = want; author = s.St.Author; style = x.S("style") is { Length: > 0 } q ? q : "small-caps"; done.Clear(); reveal = true; name.Text = x.S("name"); desc.Text = x.S("desc"); top.IsChecked = !x.Has("top") || x.B("top"); even.IsChecked = !x.Has("even") || x.B("even"); gaps.SelectedIndex = x.S("gaps") == "rule" ? 1 : 0; loading = false; await Work(); } catch (ApiError e) { sh.Toast(e.Message); }
+    }
+    void Paint()
+    {
+        if (r is not { } x) return; int units = x.I("units"), len = x.I("letters"), limit = x.I("limit"); bool over = len > limit; count.Foreground = over ? T.WarnB : T.AshB; count.Text = len == 0 ? "The game allows 50 characters." : over ? $"{len} of {limit} characters. Take off {len - limit}." : $"{len} of {limit} characters." + (units > limit ? $" Some servers count each of these letters as two, which makes {units}. If the name is refused, use Small capitals." : "") + (x.B("strange") ? " The game has no picture for one of these characters." : "");
+        var st = x.A("styles").ToList(); if (rows.Count != st.Count) { letters.Children.Clear(); rows.Clear(); foreach (var e in st) { var k = e.S("id"); var b = T.Btn(null, () => { style = k; Changed(); }, "ListRow"); System.Windows.Automation.AutomationProperties.SetName(b, e.S("name")); rows[k] = b; letters.Children.Add(b); } }
+        foreach (var e in st) { var b = rows[e.S("id")]; bool on = e.S("id") == style, long_ = e.I("letters") > limit; var i = Pic(e.GetProperty("g").D(), 2, 0xE9DCC3, 400); i.VerticalAlignment = VerticalAlignment.Center; b.Content = T.Grid_("a", "*,a", new Border { Child = i, ClipToBounds = true }, T.Text(e.S("name") + (long_ ? ", too long" : ""), 14.5, long_ ? T.WarnB : T.AshB).With(t => { t.Margin = new(12, 0, 0, 0); t.VerticalAlignment = VerticalAlignment.Center; }).At(0, 1)); b.BorderBrush = on ? T.EmberB : null; b.Background = T.B(on ? T.C("#5A2A18") : T.C("#120D0A"), on ? .6 : .35); if (on && reveal) { reveal = false; Dispatcher.BeginInvoke(DispatcherPriority.Loaded, () => list.ScrollToVerticalOffset(Math.Max(0, b.TranslatePoint(default, letters).Y - 90))); } }
+        Tip(x); var todo = new List<(string t, string c)>(); if (x.S("nameCommand") is { Length: > 0 } nc && !over) todo.Add(("name", nc)); var dc = x.A("descCommands").Select(c => c.GetString()).ToList(); for (int i = 0; i < dc.Count; i++) todo.Add((dc.Count > 1 ? $"description {i + 1} of {dc.Count}" : "description", dc[i])); int next = Enumerable.Range(0, todo.Count).FirstOrDefault(i => !done.Contains(i), -1);
+        how.Text = todo.Count > 0 ? "Hold the book and paste these into chat in order. Descriptions add on to what is already there, so start with a book that has none." : "Type a name or a description to get its commands."; steps.Children.Clear();
+        for (int i = 0; i < todo.Count; i++) { int k = i; var (t, c) = todo[i]; bool did = done.Contains(i); var b = T.Btn(did ? $"Copied {t}" : $"Copy {t}", async () => { if (!await T.Copy(c)) { sh.Toast("Another program is holding the clipboard. Try again."); return; } done.Add(k); Paint(); sh.Toast(k + 1 < todo.Count ? $"Copied {t}. Paste it in the game, then come back for the next." : $"Copied {t}. That is the last one."); }, i == next ? "Main" : "Plain", $"{c.Length} of 256 characters"); b.MinWidth = 230; b.HorizontalAlignment = HorizontalAlignment.Left; b.Margin = new(0, 0, 0, 7); if (did) b.Opacity = .6; steps.Children.Add(b); }
+        warn.Text = x.S("tooLong") is { Length: > 0 } tl ? $"\"{(tl.Length > 40 ? tl[..40] : tl)}\" is too long for one line. The game allows 50 characters without a space." : ""; if (Ink.Missing) Ink.Fetch();
+    }
+    static Image Pic(double[] g, double sc, int col, int max) { var b = Ink.Strip(g, sc, 96 * T.Dpi, col, max); var i = new Image { Source = b, Width = b.PixelWidth / T.Dpi, Height = b.PixelHeight / T.Dpi, HorizontalAlignment = HorizontalAlignment.Left, SnapsToDevicePixels = true, Stretch = Stretch.None }; RenderOptions.SetBitmapScalingMode(i, BitmapScalingMode.NearestNeighbor); return i; }
+    void Tip(JsonElement x) => Tooltip(tip, x, Math.Max(220, ActualWidth * .5 - 80), false);
+    /// <summary>The item's own box as the game shows it. A potion has no author lines.</summary>
+    public static void Tooltip(Image tip, JsonElement x, double room, bool potion)
+    {
+        var L = x.A("tooltip").Select(g => g.D()).ToList(); if (potion && L.Count > 2) L.RemoveRange(1, 2);
+        double w = 90; foreach (var g in L) if (g.Length >= 5) w = Math.Max(w, g[^4] + g[^3]); int gw = (int)Math.Ceiling(w), gh = L.Count * 10; int S = (int)Math.Max(1, Math.Min(Math.Round(2 * T.Dpi), Math.Floor(room * T.Dpi / (gw + 10)))), W = (gw + 10) * S, H = (gh + 10) * S; var buf = new int[W * H];
+        for (int y = 0; y < H; y++) for (int q = 0; q < W; q++) { int a = q / S, b = y / S; bool corner = (a == 0 || a == gw + 9) && (b == 0 || b == gh + 9), edge = a >= 1 && a <= gw + 8 && b >= 1 && b <= gh + 8 && (a == 1 || a == gw + 8 || b == 1 || b == gh + 8); buf[y * W + q] = corner ? 0 : unchecked((int)(edge ? 0xFF2A0A63 : 0xFF120312)); }
+        for (int i = 0; i < L.Count; i++) Ink.Run(buf, W, H, L[i], 5, 5 + i * 10, S); var bm = Ink.Finish(null, buf, W, H, 96 * T.Dpi); tip.Source = bm; tip.Width = W / T.Dpi; tip.Height = H / T.Dpi;
+    }
+}

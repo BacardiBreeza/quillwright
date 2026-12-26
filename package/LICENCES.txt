@@ -1,0 +1,4 @@
+Quillwright's desktop program includes:
+- The .NET runtime and desktop libraries, (c) .NET Foundation and Contributors, MIT licence. https://github.com/dotnet/runtime
+- The Grenze and Grenze Gotisch typefaces, (c) 2019 The Grenze Project Authors, SIL Open Font Licence 1.1. See assets\fonts\OFL.txt
+The wood, leather, vellum, candle and crest were made for Quillwright. Nothing from Minecraft is included.

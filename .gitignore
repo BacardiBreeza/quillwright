@@ -1,0 +1,10 @@
+bin/
+obj/
+out/
+dist/
+library/
+app/cache/
+app/layouts/
+*.log
+desk.json
+port.txt
